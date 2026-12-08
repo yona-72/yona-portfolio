@@ -485,21 +485,31 @@
           <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <label class="field">
-            <span class="field__label"><b>(01)</b> Name <i>お名前</i></span>
-            <input class="field__input" type="text" name="name" autocomplete="name" required>
+            <span class="field__label"><b>(01)</b> Name <i>お名前</i> <em>必須</em></span>
+            <input class="field__input" type="text" name="name" autocomplete="name" placeholder="入力してください" required>
           </label>
           <label class="field">
-            <span class="field__label"><b>(02)</b> Email <i>メールアドレス</i></span>
-            <input class="field__input" type="email" name="email" autocomplete="email" inputmode="email" required>
+            <span class="field__label"><b>(02)</b> Email <i>メールアドレス</i> <em>必須</em></span>
+            <input class="field__input" type="email" name="email" autocomplete="email" inputmode="email" placeholder="入力してください" required>
           </label>
           <label class="field field--msg">
-            <span class="field__label"><b>(03)</b> Message <i>メッセージ</i></span>
-            <textarea class="field__input" name="message" rows="5" required></textarea>
+            <span class="field__label"><b>(03)</b> Message <i>メッセージ</i> <em>必須</em></span>
+            <textarea class="field__input" name="message" rows="4" placeholder="入力してください" required></textarea>
           </label>
 
           <div class="contact__foot">
             <p class="contact__status" data-contact-status role="status" aria-live="polite"></p>
-            <button class="contact__send" type="submit" data-contact-send>Send <i>→</i></button>
+            <!-- 送信ボタン:まわりを英語の文字がゆっくり回る、まるいボタン。中央は細い矢印 -->
+            <button class="contact__send" type="submit" data-contact-send aria-label="送信する">
+              <svg class="contact__ring" viewBox="0 0 200 200" aria-hidden="true">
+                <defs><path id="send-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+                <text><textPath href="#send-ring" textLength="486">SEND MESSAGE ✦ CONTACT ✦ SEND MESSAGE ✦ CONTACT ✦</textPath></text>
+              </svg>
+              <svg class="contact__arrow" viewBox="0 0 60 60" aria-hidden="true">
+                <path d="M18 42 L42 18" />
+                <path d="M22 18 H42 V38" />
+              </svg>
+            </button>
           </div>
         </form>
       </div>

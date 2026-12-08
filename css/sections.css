@@ -976,47 +976,59 @@ html[data-tone="contact"] body { background-color: #d3c2e6; }
 .contact__lead .jp { font-size: 13px; }
 .contact__form {
   grid-column: 6 / 13;
-  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4vh, 22px) 24px;
-  padding: clamp(22px, 3.4vh, 36px) clamp(22px, 3vw, 40px);
-  background: rgba(255, 255, 255, .38);
-  border: 1px solid rgba(255, 255, 255, .7);
-  border-radius: 22px;
-  box-shadow: 0 24px 60px -30px rgba(70, 50, 110, .35), inset 0 1px 0 rgba(255, 255, 255, .8);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  display: grid; grid-template-columns: 1fr; gap: clamp(26px, 4.4vh, 44px);
 }
 .contact__honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.field { display: grid; gap: 8px; }
-.field--msg { grid-column: 1 / -1; }
-.field__label { font: 400 10px / 1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--c-ink); }
+/* 入力欄:枠で囲まず、下の細い線だけ。入力中は線が左から紫に満ちる */
+.field { display: grid; gap: 4px; position: relative; }
+.field__label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .2em; font: 400 10px / 1.6 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--c-ink); }
 .field__label b { font-weight: 400; color: var(--c-ink-soft); margin-right: .6em; }
-.field__label i { font: 400 10.5px / 1 var(--f-serif); font-style: normal; letter-spacing: .12em; text-transform: none; color: var(--c-ink-soft); margin-left: .8em; }
+.field__label i { font: 400 11px / 1.6 var(--f-serif); font-style: normal; letter-spacing: .12em; text-transform: none; color: var(--c-ink-soft); margin-left: .8em; }
+.field__label em { font: 400 9.5px / 1.6 var(--f-serif); font-style: normal; letter-spacing: .1em; color: var(--c-lilac); margin-left: .9em; }
 .field__input {
-  width: 100%; padding: 12px 14px;
-  font: 400 14px / 1.6 var(--f-body); color: var(--c-ink);
-  background: rgba(255, 255, 255, .55);
-  border: 1px solid rgba(70, 50, 80, .16); border-radius: 12px;
-  transition: border-color .4s var(--ease), background-color .4s var(--ease), box-shadow .4s var(--ease);
+  width: 100%; padding: 14px 2px 12px;
+  font: 400 14px / 1.7 var(--f-body); color: var(--c-ink);
+  background: transparent; border: 0; border-radius: 0;
+  border-bottom: 1px solid rgba(70, 50, 80, .32);
+  background-image: linear-gradient(90deg, var(--c-lilac), rgba(214, 196, 255, .9));
+  background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat;
+  transition: background-size .8s var(--ease), border-color .4s var(--ease);
 }
-textarea.field__input { resize: vertical; height: clamp(6.5em, 20vh, 11em); min-height: 5em; max-height: 40vh; }
-.field__input:hover { background: rgba(255, 255, 255, .7); }
-.field__input:focus { outline: none; border-color: var(--c-lilac); background: rgba(255, 255, 255, .85); box-shadow: 0 0 0 4px rgba(169, 143, 214, .2); }
-.contact__foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.field__input::placeholder { color: rgba(70, 50, 80, .32); letter-spacing: .08em; }
+textarea.field__input { resize: vertical; height: clamp(5.5em, 16vh, 9em); min-height: 4em; max-height: 40vh; }
+.field__input:hover { border-bottom-color: rgba(70, 50, 80, .5); }
+.field__input:focus { outline: none; background-size: 100% 1px; border-bottom-color: transparent; }
+.contact__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 4px; }
 .contact__status { font: 400 12px / 1.7 var(--f-serif); letter-spacing: .06em; color: var(--c-ink-soft); }
 .contact__status.is-ok { color: var(--c-ink); }
 .contact__status.is-error { color: #a04a6e; }
+/* 送信ボタン:英語がゆっくり回る円と、中央の細い矢印 */
 .contact__send {
-  flex: none; display: inline-flex; align-items: center; gap: .9em;
-  position: relative;
-  padding: 10px 0 12px; border: 0; border-radius: 0; cursor: pointer; background: none;
-  font: 500 12px / 1 var(--f-mono); letter-spacing: .3em; text-transform: uppercase; color: var(--c-ink);
-  transition: color .4s var(--ease);
+  --size: clamp(124px, 13vw, 156px);
+  flex: none; position: relative;
+  width: var(--size); height: var(--size); padding: 0;
+  border: 0; border-radius: 50%; background: none; cursor: pointer; color: var(--c-ink);
+  display: grid; place-items: center;
+  -webkit-tap-highlight-color: transparent;
 }
-.contact__send i { font-style: normal; transition: transform .5s var(--ease); }
-.contact__send::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform-origin: right center; }
-.contact__send:hover { color: var(--c-lilac); }
-.contact__send:hover::after { animation: btn-line .9s var(--ease) both; }
-.contact__send:hover i { transform: translateX(6px); }
-.contact__send:disabled { opacity: .6; cursor: progress; }
+.contact__send::before {   /* うすい光の円 */
+  content: ""; position: absolute; inset: 22%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .7), rgba(232, 220, 255, .25) 60%, transparent 72%);
+  transform: scale(.85); opacity: .6;
+  transition: transform .8s var(--ease), opacity .8s var(--ease);
+}
+.contact__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: send-spin 22s linear infinite; }
+.contact__ring text { font: 400 14px var(--f-mono); letter-spacing: .12em; fill: currentColor; }
+.contact__arrow { position: relative; width: 30%; height: 30%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .7s var(--ease); }
+.contact__send:hover, .contact__send:focus-visible { color: #6f56a6; outline: none; }
+.contact__send:hover .contact__ring, .contact__send:focus-visible .contact__ring { animation-duration: 9s; }
+.contact__send:hover::before, .contact__send:focus-visible::before { transform: scale(1.12); opacity: 1; }
+.contact__send:hover .contact__arrow, .contact__send:focus-visible .contact__arrow { transform: translate(4px, -4px); }
+.contact__send:focus-visible .contact__ring text { text-decoration: underline; }
+.contact__send:disabled { opacity: .55; cursor: progress; }
+.contact__send:disabled .contact__ring { animation-duration: 3s; }
+@keyframes send-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .contact__ring { animation: none; } }
 
 .about__contact { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; }
 .about__contact i { font-style: normal; display: inline-block; margin-left: .3em; transition: transform .5s var(--ease); }
@@ -1027,9 +1039,7 @@ textarea.field__input { resize: vertical; height: clamp(6.5em, 20vh, 11em); min-
   .contact__lead { padding-left: 8%; }
 }
 @media (max-width: 560px) {
-  .contact__form { grid-template-columns: 1fr; padding: 20px 18px; }
-  .contact__foot { flex-direction: column-reverse; align-items: stretch; }
-  .contact__send { align-self: center; }   /* 下線が文字の長さに合うように、ボタンは文字の幅のまま中央に */
+  .contact__foot { flex-direction: column-reverse; align-items: center; gap: 12px; }
   .contact__lead { padding-left: 0; }
   .contact-sec .contact__form { margin-right: 0; }
   .contact-sec { padding-bottom: 100px; }   /* TOPボタンぶん */
