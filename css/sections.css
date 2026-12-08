@@ -194,6 +194,25 @@ html[data-tone="sns"]   .content__tone-layer--sns { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .content__tone-layer { animation: none; } }
 
+/* ---- パララックス ----
+   main.js がページ全体のスクロール量を --sp(0〜1)として html に入れる。
+   色のグラデーションはゆっくり、上に重ねた光の粒は少し速く、逆向きに動いて奥行きを出す */
+.content__tone-layer { translate: 0 calc((.5 - var(--sp, .5)) * 9vh); }
+.content__tone-orbs {
+  position: absolute; inset: -14% -6%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 7vw at 18% 24%, rgba(255, 255, 255, .55), transparent),
+    radial-gradient(circle 4vw at 78% 36%, rgba(255, 255, 255, .5), transparent),
+    radial-gradient(circle 11vw at 64% 74%, rgba(255, 255, 255, .32), transparent),
+    radial-gradient(circle 3vw at 36% 62%, rgba(255, 255, 255, .55), transparent),
+    radial-gradient(circle 5vw at 90% 88%, rgba(255, 255, 255, .4), transparent),
+    radial-gradient(circle 2.4vw at 8% 82%, rgba(255, 255, 255, .55), transparent);
+  translate: 0 calc((var(--sp, .5) - .5) * 26vh);
+  opacity: .8;
+}
+@media (prefers-reduced-motion: reduce) { .content__tone-layer, .content__tone-orbs { translate: none; } }
+
 /* ヘッダーの文字のにじみとフッターも、いまの色に合わせる */
 html[data-tone="about"] .site-header { --c-halo: 236, 247, 251; }
 html[data-tone="sns"]   .site-header { --c-halo: 252, 238, 244; }

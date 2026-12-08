@@ -131,6 +131,36 @@ html.is-intro .site-header { opacity: 0; }
 html.is-intro .site-header { pointer-events: none; }
 .hero__scroll { transition: opacity 1.2s var(--ease-soft) .9s; }
 
+/* 背景の登場:中央からふわっと広がりながら、かすかに光って現れる
+   (やわらかなふちの円が広がる → 少しぼやけて明るい状態から、ゆっくりピントが合う) */
+.hero.is-loaded .hero__bg {
+  animation: hero-bloom 2.6s cubic-bezier(.22, .7, .2, 1) both;
+}
+@keyframes hero-bloom {
+  0%   { transform: scale(1.06); filter: blur(12px) brightness(1.28) saturate(.85);
+         -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 70%); mask-image: radial-gradient(circle, #000 42%, transparent 70%);
+         -webkit-mask-size: 30% 30%; mask-size: 30% 30%; -webkit-mask-position: 50% 46%; mask-position: 50% 46%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  60%  { filter: blur(2px) brightness(1.08) saturate(.96); }
+  100% { transform: none; filter: none;
+         -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 70%); mask-image: radial-gradient(circle, #000 42%, transparent 70%);
+         -webkit-mask-size: 420% 420%; mask-size: 420% 420%; -webkit-mask-position: 50% 46%; mask-position: 50% 46%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+}
+/* 広がるときの、中心のかすかな光 */
+.hero__bg::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle at 50% 46%, rgba(255, 255, 255, .75), rgba(246, 236, 255, .35) 22%, transparent 55%);
+  opacity: 0;
+}
+.hero.is-loaded .hero__bg::after { animation: hero-glow 2.8s ease-out both; }
+@keyframes hero-glow {
+  0%   { opacity: 0; transform: scale(.6); }
+  25%  { opacity: .9; }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-loaded .hero__bg, .hero.is-loaded .hero__bg::after { animation: none; }
+}
+
 /* 登場:ロゴが書かれた後に、キャッチコピーとボタンが順に出る */
 .hero__lead, .hero__actions > * { transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .hero:not(.is-revealed) .hero__lead,

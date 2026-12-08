@@ -161,6 +161,16 @@ function updateTone(atEnd) {
   if (toneContact && (toneContact.getBoundingClientRect().top <= line || atEnd)) tone = 'contact';
   if (tone) root.dataset.tone = tone; else delete root.dataset.tone;
 }
+// パララックス:ページ全体のスクロール量(0〜1)を --sp に入れる(sections.css の .content__tone-layer / -orbs が使う)
+let spTick = false;
+function updateParallax() {
+  spTick = false;
+  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  root.style.setProperty('--sp', (scrollY / max).toFixed(4));
+}
+addEventListener('scroll', () => { if (!spTick) { spTick = true; requestAnimationFrame(updateParallax); } }, { passive: true });
+addEventListener('resize', updateParallax);
+updateParallax();
 addEventListener('scroll', () => requestAnimationFrame(updateCurrent), { passive: true });
 addEventListener('resize', updateCurrent);
 updateCurrent();
