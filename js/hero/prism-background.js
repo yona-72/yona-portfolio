@@ -14,11 +14,11 @@ export const VARIANTS = [
   {
     // スマホ用の縦長画像。PC用と同じ部屋を縦長に組み直し、左右のオブジェクトを内側に寄せてある
     media: '(max-width: 600px) and (orientation: portrait)',
-    scene: 'images/hero/scene-sp.jpg?v=20261214f',
-    masks: 'images/hero/masks-sp.png?v=20261214f',
+    scene: 'images/hero/scene-sp.jpg?v=20261214g',
+    masks: 'images/hero/masks-sp.png?v=20261214g',
     size: [1170, 2532],   // 画像の実寸(読み込み前からレイアウトを決めるため)
-    arch: { left: 0.135, right: 0.867, top: 0.364, bottom: 0.72 },
-    home: [0.5, 0.54],
+    arch: { left: 0.135, right: 0.867, top: 0.304, bottom: 0.726 },
+    home: [0.5, 0.48],
   },
   {
     media: 'all',
