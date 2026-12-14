@@ -32,9 +32,9 @@
   background: var(--c-wall) url("../images/hero/scene.jpg") center / cover no-repeat;
 }
 @media (max-width: 600px) and (orientation: portrait) {
-  .hero__bg { background-image: url("../images/hero/scene-sp.jpg?v=20261214g"); }
+  .hero__bg { background-image: url("../images/hero/scene-sp.jpg?v=20261214h"); }
   /* 縦長のアーチでは、ロゴを中央より上(アーチの上から約3割)に置く */
-  .hero__stage.hero__stage { justify-content: flex-start; padding-top: calc(var(--arch-height) * .2); }
+  .hero__stage.hero__stage { justify-content: flex-start; padding-top: calc(var(--arch-height) * .24); }
 }
 .prism-bg__canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -351,7 +351,7 @@ html.is-intro .site-header { pointer-events: none; }
 
 /* ---- スマホ(420px以下):縦長の背景に切り替え ---- */
 @media (max-width: 420px) {
-  /* .hero__bg { background-image: url("../images/hero/scene-sp.jpg?v=20261214g"); }  スマホ用の縦長画像を用意したら戻す */
+  /* .hero__bg { background-image: url("../images/hero/scene-sp.jpg?v=20261214h"); }  スマホ用の縦長画像を用意したら戻す */
   .hero__stage { --space-label: 14px; --space-actions: 30px; padding: 8px 0; }
   .hero__logo { width: min(44vw, 176px); }
   .hero__lead { font-size: 10px; letter-spacing: .42em; margin-right: -.42em; }
