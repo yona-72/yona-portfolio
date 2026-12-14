@@ -32,7 +32,7 @@
   background: var(--c-wall) url("../images/hero/scene.jpg") center / cover no-repeat;
 }
 @media (max-width: 600px) and (orientation: portrait) {
-  .hero__bg { background-image: url("../images/hero/scene-sp.jpg"); }
+  .hero__bg { background-image: url("../images/hero/scene-sp.jpg?v=20261214f"); }
 }
 .prism-bg__canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -349,7 +349,7 @@ html.is-intro .site-header { pointer-events: none; }
 
 /* ---- スマホ(420px以下):縦長の背景に切り替え ---- */
 @media (max-width: 420px) {
-  /* .hero__bg { background-image: url("../images/hero/scene-sp.jpg"); }  スマホ用の縦長画像を用意したら戻す */
+  /* .hero__bg { background-image: url("../images/hero/scene-sp.jpg?v=20261214f"); }  スマホ用の縦長画像を用意したら戻す */
   .hero__stage { --space-label: 14px; --space-actions: 30px; padding: 8px 0; }
   .hero__logo { width: min(44vw, 176px); }
   .hero__lead { font-size: 10px; letter-spacing: .42em; margin-right: -.42em; }

@@ -6,7 +6,7 @@
 //    3. 少し遅れて、キャッチコピーとボタンが順に出る
 //    4. その後からスクロールの演出を有効にする(下の「スクロールの演出」)
 // =============================================================
-import { PrismBackground } from './hero/prism-background.js?v=20261214e';
+import { PrismBackground } from './hero/prism-background.js?v=20261214f';
 import { bindArchLayout } from './hero/arch-layout.js';
 import { drawLogo } from './hero/logo-draw.js';
 
