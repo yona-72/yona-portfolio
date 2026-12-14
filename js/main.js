@@ -48,6 +48,16 @@ const logoDone = drawLogo(logo, {
 Promise.all([logoDone, bgReady])
   .then(() => wait(TIMING.holdAfterLogo))
   .finally(async () => {
+    // Prism intro:光がロゴの「o」の星でプリズムのように分かれ、その光の中から背景が現れる(hero.css)
+    if (!deepLink && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const star = logo.querySelector('[data-sparkle]') || logo;
+      const r = star.getBoundingClientRect(), h = hero.getBoundingClientRect();
+      hero.style.setProperty('--px', (r.left + r.width / 2 - h.left) + 'px');
+      hero.style.setProperty('--py', (r.top + r.height / 2 - h.top) + 'px');
+      hero.classList.add('is-prism');
+      setTimeout(() => hero.classList.remove('is-prism'), 3400);
+      await wait(560);                          // 光が星に届くまで
+    }
     root.classList.remove('is-intro');          // 背景・ヘッダーがフェードイン
     hero.classList.add('is-loaded');
     await wait(TIMING.revealUi);

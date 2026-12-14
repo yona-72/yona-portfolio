@@ -131,34 +131,86 @@ html.is-intro .site-header { opacity: 0; }
 html.is-intro .site-header { pointer-events: none; }
 .hero__scroll { transition: opacity 1.2s var(--ease-soft) .9s; }
 
-/* 背景の登場:中央からふわっと広がりながら、かすかに光って現れる
-   (やわらかなふちの円が広がる → 少しぼやけて明るい状態から、ゆっくりピントが合う) */
-.hero.is-loaded .hero__bg {
-  animation: hero-bloom 2.6s cubic-bezier(.22, .7, .2, 1) both;
+/* ---- Prism intro:光がロゴの星でプリズムのように分かれ、その光の中から背景が組み上がる ----
+   main.js がロゴの星の位置を --px / --py に入れ、.hero に .is-prism を付ける。
+   1. 左上から細い光がロゴの星へ差し込む(.hero__beam)
+   2. 星がきらっと光る(.hero__flare)
+   3. 光がやわらかな虹色(ラベンダー・ピンク・ピーチ・ミント・空色)に分かれて扇状に広がる(.hero__fan)
+   4. 分かれた光の扇の中から背景が現れ、最後に全体へ広がる(.hero__bg のマスク) */
+@property --sweep { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --rr    { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --fan   { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.hero__beam, .hero__fan, .hero__flare { position: absolute; z-index: 1; pointer-events: none; opacity: 0; }
+.hero__beam {
+  left: 0; top: var(--py, 40%);
+  width: calc(var(--px, 50%) * 1.08); height: 2px; margin-top: -1px;
+  transform-origin: 100% 50%; transform: rotate(13deg);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(206, 190, 250, 0), rgba(190, 168, 246, .85) 72%, #fff);
+  box-shadow: 0 0 14px 3px rgba(196, 178, 250, .55);
 }
-@keyframes hero-bloom {
-  0%   { transform: scale(1.06); filter: blur(12px) brightness(1.28) saturate(.85);
-         -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 70%); mask-image: radial-gradient(circle, #000 42%, transparent 70%);
-         -webkit-mask-size: 30% 30%; mask-size: 30% 30%; -webkit-mask-position: 50% 46%; mask-position: 50% 46%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-  60%  { filter: blur(2px) brightness(1.08) saturate(.96); }
-  100% { transform: none; filter: none;
-         -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 70%); mask-image: radial-gradient(circle, #000 42%, transparent 70%);
-         -webkit-mask-size: 420% 420%; mask-size: 420% 420%; -webkit-mask-position: 50% 46%; mask-position: 50% 46%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.hero__flare {
+  left: var(--px, 50%); top: var(--py, 40%);
+  width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, rgba(255, 255, 255, .9) 6%, rgba(226, 212, 255, .55) 20%, rgba(214, 196, 255, 0) 62%);
 }
-/* 広がるときの、中心のかすかな光 */
-.hero__bg::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: radial-gradient(circle at 50% 46%, rgba(255, 255, 255, .75), rgba(246, 236, 255, .35) 22%, transparent 55%);
-  opacity: 0;
+.hero__fan {
+  inset: 0;
+  background: conic-gradient(from calc(90deg - var(--fan) / 2) at var(--px, 50%) var(--py, 40%),
+    transparent 0deg,
+    rgba(186, 160, 248, .62) calc(var(--fan) * .16),
+    rgba(240, 172, 214, .56) calc(var(--fan) * .34),
+    rgba(252, 206, 184, .5)  calc(var(--fan) * .5),
+    rgba(170, 226, 208, .5)  calc(var(--fan) * .66),
+    rgba(160, 200, 250, .6)  calc(var(--fan) * .84),
+    transparent var(--fan));
+  -webkit-mask-image: radial-gradient(circle at var(--px, 50%) var(--py, 40%), transparent 1.5%, #000 7%, #000 34%, transparent 80%);
+          mask-image: radial-gradient(circle at var(--px, 50%) var(--py, 40%), transparent 1.5%, #000 7%, #000 34%, transparent 80%);
+  filter: blur(5px);
 }
-.hero.is-loaded .hero__bg::after { animation: hero-glow 2.8s ease-out both; }
-@keyframes hero-glow {
-  0%   { opacity: 0; transform: scale(.6); }
-  25%  { opacity: .9; }
-  100% { opacity: 0; transform: scale(1.4); }
+.hero.is-prism .hero__beam  { animation: prism-beam 1.5s cubic-bezier(.55, 0, .25, 1) both; }
+.hero.is-prism .hero__flare { animation: prism-flare 1.6s ease-out .48s both; }
+.hero.is-prism .hero__fan   { animation: prism-fan 2.7s cubic-bezier(.25, .6, .3, 1) .5s both; }
+/* 背景はそのまま出し、上に重ねた白い幕(.hero__cover)に、光の扇と広がる円のかたちで穴をあけていく
+   (WebGL の背景に直接マスクをかけると、端末によって効かないことがあるため) */
+.hero.is-prism .hero__bg { opacity: 1 !important; transition: none; }
+.hero__cover { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: var(--c-intro); }
+.hero.is-prism .hero__cover {
+  opacity: 1;
+  -webkit-mask-image:
+    conic-gradient(from calc(90deg - var(--sweep) / 2) at var(--px, 50%) var(--py, 40%), #000 0deg, transparent calc(var(--sweep) * .2), transparent calc(var(--sweep) * .8), #000 var(--sweep)),
+    radial-gradient(circle at var(--px, 50%) var(--py, 40%), transparent calc(var(--rr) - 14%), #000 var(--rr));
+          mask-image:
+    conic-gradient(from calc(90deg - var(--sweep) / 2) at var(--px, 50%) var(--py, 40%), #000 0deg, transparent calc(var(--sweep) * .2), transparent calc(var(--sweep) * .8), #000 var(--sweep)),
+    radial-gradient(circle at var(--px, 50%) var(--py, 40%), transparent calc(var(--rr) - 14%), #000 var(--rr));
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+  animation: prism-reveal 2.5s cubic-bezier(.35, .55, .2, 1) .62s both;
+}
+@keyframes prism-beam {
+  0%   { opacity: 1; clip-path: inset(0 100% 0 0); }
+  34%  { opacity: 1; clip-path: inset(0 0 0 0); }
+  100% { opacity: 0; clip-path: inset(0 0 0 0); }
+}
+@keyframes prism-flare {
+  0%   { opacity: 0; transform: scale(.2); }
+  14%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes prism-fan {
+  0%   { opacity: 0;   --fan: 4deg; }
+  16%  { opacity: 1;   --fan: 18deg; }
+  55%  { opacity: .9;  --fan: 64deg; }
+  100% { opacity: 0;   --fan: 150deg; }
+}
+@keyframes prism-reveal {
+  0%   { --sweep: 0deg;   --rr: 0%; }
+  50%  { --sweep: 150deg; --rr: 22%; }
+  100% { --sweep: 400deg; --rr: 135%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero.is-loaded .hero__bg, .hero.is-loaded .hero__bg::after { animation: none; }
+  .hero.is-prism .hero__beam, .hero.is-prism .hero__fan, .hero.is-prism .hero__flare, .hero.is-prism .hero__cover { animation: none; display: none; }
 }
 
 /* 登場:ロゴが書かれた後に、キャッチコピーとボタンが順に出る */
