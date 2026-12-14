@@ -31,6 +31,9 @@
   transition: opacity 1.8s var(--ease-soft);
   background: var(--c-wall) url("../images/hero/scene.jpg") center / cover no-repeat;
 }
+@media (max-width: 600px) and (orientation: portrait) {
+  .hero__bg { background-image: url("../images/hero/scene-sp.jpg"); }
+}
 .prism-bg__canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
 }
