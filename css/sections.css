@@ -600,7 +600,10 @@ a.work__thumb:focus-visible { outline: none; }   /* 水滴の形で外枠が切�
 .about__role { margin-top: 26px; font: 400 10.5px / 1.9 var(--f-mono); letter-spacing: .22em; }   /* yona。から気持ち離す */
 .about__role span { display: inline-block; margin-top: 6px; margin-left: 3.2em; color: var(--c-ink-soft); }   /* 2行の間も少しあける */
 .about__text .en, .contact__lead .en, .sec-head__lead .en { opacity: .6; }   /* 日本語の説明文より薄くして、コントラストをつける */
-.about__text { grid-column: 8 / 13; grid-row: 1; align-self: start; display: grid; gap: 1.2em; padding-top: clamp(150px, 17vw, 260px); }
+.about__text { grid-column: 8 / 13; grid-row: 1; align-self: start; max-width: 380px; display: grid; gap: 1.2em; padding-top: clamp(150px, 17vw, 260px); }
+/* 自己紹介文:少し小さく、少し薄く */
+.about__text .jp { font-size: 13px; color: color-mix(in srgb, var(--c-ink) 72%, transparent); }
+.about__text .en { font-size: 10px; }
 .about__facts {
   grid-column: 2 / 8; margin: 0;
   border-top: 1px solid var(--c-line);
@@ -855,7 +858,8 @@ html.has-reveal [data-reveal].is-inview { opacity: 1; transform: none; filter: n
   .about__name { order: 1; }
   .about__photo { order: 2; grid-column: 1 / -1; grid-row: auto; justify-self: end; width: min(46%, 220px); margin: calc(clamp(48px, 7vw, 96px) * -.4) 4% 0 0; }
   .about__text { order: 3; padding-top: 0; }
-  .about__text { padding-left: 12%; }
+  .about__text { padding-left: 12%; padding-right: 8%; max-width: none; }
+  .about__text .jp { font-size: 12.5px; }
   .about__note { transform: none; padding-left: 30%; }
   .sns__item { grid-template-columns: 3em minmax(0, 1fr) auto 1.5em; }
   .sns__what { display: none; }
