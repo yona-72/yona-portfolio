@@ -1,8 +1,8 @@
-/* 見出し用フォント Jost Light(Futura系)。サイト内に置いて読み込む(SIL Open Font License) */
+/* 見出し用フォント Josefin Sans ExtraLight(細い幾何学系)。サイト内に置いて読み込む(SIL Open Font License) */
 @font-face {
-  font-family: "Jost";
-  src: url("../fonts/jost-300.woff2") format("woff2"), url("../fonts/jost-300.woff") format("woff");
-  font-weight: 300 400;   /* 見出しの指定が 400 でもこの細いウェイトを使う */
+  font-family: "Josefin Sans";
+  src: url("../fonts/josefin-sans-200.woff2") format("woff2"), url("../fonts/josefin-sans-200.woff") format("woff");
+  font-weight: 200 400;   /* 見出しの指定が 400 でもこの細いウェイトを使う */
   font-style: normal;
   font-display: swap;
 }
@@ -30,7 +30,7 @@
   --c-content: #f4eef5;       /* 下のコンテンツの地の色(グラデーションの土台) */
 
   /* Type */
-  --f-display: "Jost", "Futura", "Century Gothic", "Avenir Next", sans-serif;   /* 見出し:Futura系の細い幾何学サンセリフ */
+  --f-display: "Josefin Sans", "Futura", "Century Gothic", "Avenir Next", sans-serif;   /* 見出し:細い幾何学サンセリフ */
   --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
   --f-serif: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;   /* 日本語の説明文 */
   --f-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
